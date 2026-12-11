@@ -1,0 +1,37 @@
+#include <iostream>
+#include <clocale>
+using namespace std;
+void occupyPlace(int a[][3], int rows)
+{
+    for (int i = 0; i < rows; i++)
+    {
+        for (int j = 0; j < 3; j++)
+        {
+            if (a[i][j] > 0)
+                a[i][j] = a[i][j] - 1;
+        }
+    }
+}
+int main()
+{
+    setlocale(LC_ALL, "Russian");
+    int a[2][3];
+    cout << "Введите количество свободных мест на двух этажах:" << endl;
+    for (int i = 0; i < 2; i++)
+    {
+        for (int j = 0; j < 3; j++)
+        {
+            cout << "Этаж " << i + 1 << ", секция " << j + 1 << ": ";
+            cin >> a[i][j];
+        }
+    }
+    occupyPlace(a, 2);
+    cout << "Количество свободных мест после занятия одного места:" << endl;
+    for (int i = 0; i < 2; i++)
+    {
+        for (int j = 0; j < 3; j++)
+            cout << a[i][j] << " ";
+        cout << endl;
+    }
+    return 0;
+}
